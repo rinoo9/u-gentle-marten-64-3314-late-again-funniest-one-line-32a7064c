@@ -6,7 +6,12 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const ENTRY =
-  "Sorry I'm late \u2014 I got stuck behind a funeral procession for a goldfish and it felt rude to overtake.";
+  "Sorry I'm late \u2014 I was held hostage by a group of pigeons blocking the sidewalk, and they refused to negotiate.";
+
+const MAX_CHARS = 159;
+if (ENTRY.length < 1 || ENTRY.length > MAX_CHARS) {
+  throw new Error(`Entry must be 1-${MAX_CHARS} chars, got ${ENTRY.length}`);
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", ENTRY, "utf8");
